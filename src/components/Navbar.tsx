@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { mediaKitData } from '../data/portfolio';
 
@@ -15,6 +16,13 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeHash, setActiveHash] = useState('');
   const { identity } = mediaKitData;
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const sections = navLinks
@@ -38,7 +46,7 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[#232629] bg-[#08090A]/95 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[#232629] bg-[#08090A]/90 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-[1160px] items-center justify-between px-4 sm:px-6">
         <a href="#top" className="flex items-center gap-2.5 text-sm font-semibold text-[#F2F4F3]">
           <img
@@ -102,6 +110,12 @@ export function Navbar() {
           </button>
         </div>
       </div>
+
+      {/* Scroll-linked 1px telemetry progress line */}
+      <motion.div
+        style={{ scaleX, transformOrigin: '0% 50%' }}
+        className="h-px w-full bg-[#3E8E7E]"
+      />
 
       {mobileOpen && (
         <div className="border-t border-[#232629] bg-[#08090A] md:hidden">

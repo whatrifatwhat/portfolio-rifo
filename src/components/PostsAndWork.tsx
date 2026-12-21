@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Play } from 'lucide-react';
 import { mediaKitData } from '../data/portfolio';
+import { TiltCard3D } from './TiltCard3D';
 
 const tags = ['ALL', 'AI TOOL', 'AI DEMO', 'AI AGENTS', 'VIRAL TAKE'] as const;
 
@@ -17,7 +18,7 @@ export function PostsAndWork() {
       {/* 03 // POSTS & DEMOS */}
       <section
         id="posts"
-        className="scroll-mt-14 border-b border-[#232629] bg-[#08090A]"
+        className="scroll-mt-14 border-b border-[#232629] bg-[#08090A]/80 backdrop-blur-[2px]"
       >
         <div className="mx-auto max-w-[1160px] border-x border-[#232629]">
           <div className="flex flex-col justify-between gap-4 border-b border-[#232629] px-6 py-6 md:flex-row md:items-end md:px-10">
@@ -51,18 +52,18 @@ export function PostsAndWork() {
             </div>
           </div>
 
-          {/* 3-Column Swiss Post Grid */}
+          {/* 3-Column Swiss Post Grid with subtle 3D tilt */}
           <motion.div
             layout
             className="grid gap-px bg-[#232629] md:grid-cols-2 lg:grid-cols-3"
           >
             {visiblePosts.map((post) => (
-              <article
+              <TiltCard3D
                 key={post.id}
-                className="group flex flex-col justify-between bg-[#0B0D0E] transition-colors hover:bg-[#101315]"
+                maxTilt={4}
+                className="group flex flex-col justify-between bg-[#0B0D0E]/95 transition-colors hover:bg-[#101315]"
               >
                 <div>
-                  {/* Thumbnail or Structured Header Block */}
                   {post.thumbnail ? (
                     <a
                       href={post.url}
@@ -74,7 +75,7 @@ export function PostsAndWork() {
                         src={post.thumbnail}
                         alt={post.title}
                         loading="eager"
-                        className="h-full w-full object-cover opacity-85 transition-all duration-300 group-hover:scale-[1.02] group-hover:opacity-100"
+                        className="h-full w-full object-cover opacity-85 transition-all duration-300 group-hover:scale-[1.03] group-hover:opacity-100"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#08090A]/80 via-transparent to-transparent" />
                       <div className="absolute top-3 left-3 border border-[#232629] bg-[#08090A]/90 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#A9CDB8]">
@@ -130,14 +131,14 @@ export function PostsAndWork() {
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </div>
-              </article>
+              </TiltCard3D>
             ))}
           </motion.div>
 
           {/* What I Produce Strip */}
           <div className="grid gap-px border-t border-[#232629] bg-[#232629] md:grid-cols-3">
             {capabilities.map((cap) => (
-              <div key={cap.index} className="bg-[#08090A] p-6 sm:p-8">
+              <div key={cap.index} className="bg-[#08090A]/90 p-6 sm:p-8">
                 <span className="font-mono text-xs text-[#3E8E7E]">{cap.index}</span>
                 <h3 className="mt-2 font-display text-lg font-semibold tracking-tight text-[#F2F4F3]">
                   {cap.title}
@@ -164,7 +165,7 @@ export function PostsAndWork() {
       {/* 03B // TECHNICAL & GITHUB BUILDS */}
       <section
         id="builds"
-        className="scroll-mt-14 border-b border-[#232629] bg-[#08090A]"
+        className="scroll-mt-14 border-b border-[#232629] bg-[#08090A]/80 backdrop-blur-[2px]"
       >
         <div className="mx-auto max-w-[1160px] border-x border-[#232629]">
           <div className="flex flex-col justify-between gap-3 border-b border-[#232629] px-6 py-6 sm:flex-row sm:items-end sm:px-10">
@@ -189,35 +190,40 @@ export function PostsAndWork() {
 
           <div className="grid gap-px bg-[#232629] md:grid-cols-3">
             {githubBuilds.map((repo) => (
-              <a
+              <TiltCard3D
                 key={repo.name}
-                href={repo.url}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex flex-col justify-between bg-[#0B0D0E] p-6 transition-colors hover:bg-[#101315] sm:p-8"
+                maxTilt={4}
+                className="group bg-[#0B0D0E]/95 transition-colors hover:bg-[#101315]"
               >
-                <div>
-                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#8B9491]">
-                    <span className="border border-[#232629] bg-[#08090A] px-2 py-0.5 text-[#A9CDB8]">
-                      {repo.language}
-                    </span>
-                    <span>{repo.updated}</span>
+                <a
+                  href={repo.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex h-full flex-col justify-between p-6 sm:p-8"
+                >
+                  <div>
+                    <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#8B9491]">
+                      <span className="border border-[#232629] bg-[#08090A] px-2 py-0.5 text-[#A9CDB8]">
+                        {repo.language}
+                      </span>
+                      <span>{repo.updated}</span>
+                    </div>
+                    <div className="mt-4 flex items-center justify-between">
+                      <h3 className="font-display text-xl font-bold tracking-tight text-[#F2F4F3] group-hover:text-[#A9CDB8]">
+                        {repo.name}
+                      </h3>
+                      <ArrowUpRight className="h-4 w-4 text-[#8B9491] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F2F4F3]" />
+                    </div>
+                    <p className="mt-2.5 text-xs leading-relaxed text-[#8B9491] sm:text-sm">
+                      {repo.summary}
+                    </p>
                   </div>
-                  <div className="mt-4 flex items-center justify-between">
-                    <h3 className="font-display text-xl font-bold tracking-tight text-[#F2F4F3] group-hover:text-[#A9CDB8]">
-                      {repo.name}
-                    </h3>
-                    <ArrowUpRight className="h-4 w-4 text-[#8B9491] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F2F4F3]" />
-                  </div>
-                  <p className="mt-2.5 text-xs leading-relaxed text-[#8B9491] sm:text-sm">
-                    {repo.summary}
-                  </p>
-                </div>
 
-                <div className="mt-6 border-t border-[#232629] pt-3 font-mono text-[11px] text-[#66706D]">
-                  {repo.origin}
-                </div>
-              </a>
+                  <div className="mt-6 border-t border-[#232629] pt-3 font-mono text-[11px] text-[#66706D]">
+                    {repo.origin}
+                  </div>
+                </a>
+              </TiltCard3D>
             ))}
           </div>
         </div>

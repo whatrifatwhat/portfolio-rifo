@@ -1,5 +1,6 @@
 import { ArrowUpRight, Check } from 'lucide-react';
 import { mediaKitData } from '../data/portfolio';
+import { TiltCard3D } from './TiltCard3D';
 
 export function Rates() {
   const { rates } = mediaKitData;
@@ -7,7 +8,7 @@ export function Rates() {
   return (
     <section
       id="rates"
-      className="scroll-mt-14 border-b border-[#232629] bg-[#08090A]"
+      className="scroll-mt-14 border-b border-[#232629] bg-[#08090A]/80 backdrop-blur-[2px]"
     >
       <div className="mx-auto max-w-[1160px] border-x border-[#232629]">
         <div className="flex flex-col justify-between gap-3 border-b border-[#232629] px-6 py-6 sm:flex-row sm:items-end sm:px-10">
@@ -24,15 +25,16 @@ export function Rates() {
           </span>
         </div>
 
-        {/* 4-Column Rate Matrix */}
+        {/* 4-Column 3D Tilt Rate Matrix */}
         <div className="grid gap-px bg-[#232629] md:grid-cols-2 lg:grid-cols-4">
           {rates.map((tier) => (
-            <div
+            <TiltCard3D
               key={tier.index}
+              maxTilt={5}
               className={`flex flex-col justify-between p-6 sm:p-7 ${
                 tier.featured
-                  ? 'bg-[#0F1816] ring-1 ring-inset ring-[#3E8E7E]/70'
-                  : 'bg-[#0B0D0E]'
+                  ? 'bg-[#0F1816]/95 ring-1 ring-inset ring-[#3E8E7E]/70'
+                  : 'bg-[#0B0D0E]/95'
               }`}
             >
               <div>
@@ -51,7 +53,10 @@ export function Rates() {
                   {tier.name}
                 </h3>
 
-                <div className="mt-3 tabular-nums font-display text-4xl font-bold tracking-[-0.03em] text-[#F2F4F3]">
+                <div
+                  style={{ transform: 'translateZ(18px)' }}
+                  className="mt-3 tabular-nums font-display text-4xl font-bold tracking-[-0.03em] text-[#F2F4F3]"
+                >
                   {tier.price}
                 </div>
 
@@ -85,11 +90,11 @@ export function Rates() {
                 {tier.ctaLabel}
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
-            </div>
+            </TiltCard3D>
           ))}
         </div>
 
-        <div className="border-t border-[#232629] bg-[#08090A] px-6 py-4 font-mono text-[11px] text-[#8B9491] sm:px-10">
+        <div className="border-t border-[#232629] bg-[#08090A]/90 px-6 py-4 font-mono text-[11px] text-[#8B9491] sm:px-10">
           NOTE: AI tools, developer products, SaaS, and open-source model platforms. Paid sponsorships are clearly disclosed.
         </div>
       </div>
