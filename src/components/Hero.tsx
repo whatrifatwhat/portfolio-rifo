@@ -1,169 +1,115 @@
 import { motion } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, Send } from 'lucide-react';
+import { ArrowRight, Send } from 'lucide-react';
 import { mediaKitData } from '../data/portfolio';
-import { TiltCard3D } from './TiltCard3D';
+import { Scene3D } from './Scene3D';
 import { CountUp } from './CountUp';
 
 export function Hero() {
   const { identity, heroStats } = mediaKitData;
 
   return (
-    <section
-      id="top"
-      className="swiss-grid-bg relative border-b border-[#232629] pt-14"
-    >
-      <div className="mx-auto max-w-[1160px] border-x border-[#232629] bg-[#08090A]/65 backdrop-blur-[1px]">
-        <div className="grid lg:grid-cols-12">
-          {/* Left 8 Columns: Typography & Direct CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col justify-between border-b border-[#232629] p-6 sm:p-10 lg:col-span-8 lg:border-r lg:border-b-0 lg:p-12"
-          >
-            <div>
-              <div className="inline-flex items-center gap-2 border border-[#232629] bg-[#0F1112]/90 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#A9CDB8]">
-                <span className="h-1.5 w-1.5 bg-[#3E8E7E]" />
-                {identity.status}
-              </div>
+    <section id="top" className="relative overflow-hidden bg-white">
+      {/* Full-bleed Vermilion Hero Stage with 3D WebGL + Editorial Portrait */}
+      <div className="hero-vermilion relative min-h-[640px] w-full overflow-hidden pt-20 pb-24 sm:min-h-[720px] sm:pt-24 sm:pb-28">
+        {/* Live 3D Three.js Wireframe Core & Orbitals */}
+        <Scene3D />
 
-              <div className="mt-7 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <h1 className="font-display text-5xl font-bold tracking-[-0.04em] text-[#F2F4F3] sm:text-7xl">
-                  {identity.name}
-                </h1>
-                <a
-                  href={identity.xUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-mono text-base text-[#8B9491] transition-colors hover:text-[#A9CDB8] sm:text-lg"
-                >
-                  {identity.handle}
-                </a>
-              </div>
+        {/* Editorial Portrait Blended into Vermilion Stage */}
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div className="relative h-[460px] w-[460px] sm:h-[580px] sm:w-[580px]">
+            <img
+              src={identity.avatar}
+              alt="RiF0 editorial portrait"
+              loading="eager"
+              className="h-full w-full rounded-full object-cover object-top opacity-85 mix-blend-multiply contrast-125 grayscale"
+            />
+          </div>
+        </div>
 
-              <p className="mt-4 max-w-2xl font-display text-xl font-medium leading-snug tracking-tight text-[#D7DFDC] sm:text-2xl">
-                {identity.headline}
+        {/* Soft bottom white mist transition matching reference */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-white via-white/70 to-transparent"
+        />
+
+        {/* Foreground Editorial Typography */}
+        <div className="relative z-10 mx-auto flex min-h-[520px] max-w-[1180px] flex-col justify-between px-5 sm:min-h-[580px] sm:px-8">
+          <div className="pt-4">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/15 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-white backdrop-blur-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-white" />
+              {identity.handle} · {identity.status}
+            </span>
+          </div>
+
+          <div className="mt-auto grid items-end gap-6 pb-8 lg:grid-cols-12">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-8"
+            >
+              <h1 className="font-display text-5xl font-bold leading-[0.98] tracking-[-0.035em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.22)] sm:text-7xl lg:text-[84px]">
+                Crafting Viral AI
+                <br />
+                Demos &amp; Builds.
+              </h1>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-4 lg:pb-2"
+            >
+              <p className="text-base font-medium leading-snug text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.25)] sm:text-lg">
+                I break down AI tools, workflows &amp; open-source models for{' '}
+                <span className="underline decoration-white/60 underline-offset-4">
+                  22.1M+ feed views
+                </span>
+                .
               </p>
-
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#A1ACA8] sm:text-[15px]">
-                {identity.subhead}
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href={identity.xDmUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#F2F4F3] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#08090A] transition-colors hover:bg-[#A9CDB8]"
-                >
-                  DM on X
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
-
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
                 <a
                   href={identity.telegramUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 border border-[#3E8E7E] bg-[#123B36]/55 px-5 py-3 font-mono text-xs font-medium uppercase tracking-wider text-[#E4EEEA] transition-colors hover:bg-[#3E8E7E]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2a2a2a]"
                 >
                   <Send className="h-3.5 w-3.5" />
                   Telegram {identity.telegramHandle}
                 </a>
-
                 <a
                   href="#rates"
-                  className="inline-flex items-center gap-2 border border-[#232629] bg-[#0F1112]/90 px-5 py-3 font-mono text-xs uppercase tracking-wider text-[#C6CECB] transition-colors hover:border-[#8B9491] hover:text-[#F2F4F3]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#111111]/15 bg-white/90 px-4 py-2 text-xs font-semibold text-[#111111] backdrop-blur-sm transition-colors hover:bg-white"
                 >
-                  View Rates ($20–$100)
-                  <ArrowDownRight className="h-3.5 w-3.5" />
+                  Rates ($20–$100)
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </a>
               </div>
-            </div>
+            </motion.div>
+          </div>
+        </div>
+      </div>
 
-            {/* Bottom 3-cell Verified Snapshot with Animated CountUp */}
-            <div className="mt-10 grid grid-cols-1 gap-px border border-[#232629] bg-[#232629] sm:grid-cols-3">
-              {heroStats.map((stat) => (
-                <div key={stat.label} className="bg-[#0B0D0E]/90 p-4 sm:p-5">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B9491]">
-                    {stat.label}
-                  </div>
-                  <div className="mt-1.5 flex items-baseline justify-between gap-2">
-                    <span className="tabular-nums font-display text-2xl font-bold tracking-tight text-[#F2F4F3] sm:text-3xl">
-                      <CountUp value={stat.value} />
-                    </span>
-                    <span className="tabular-nums font-mono text-[11px] text-[#52B788]">
-                      {stat.delta}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Right 4 Columns: Interactive 3D Layered Portrait Plate */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex flex-col justify-between bg-[#0B0D0E]/75 p-6 sm:p-8 lg:col-span-4"
-          >
-            <div>
-              <div className="mb-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.15em] text-[#8B9491]">
-                <span>3D CREATOR DOSSIER</span>
-                <span>ID // 0XRIF0</span>
+      {/* Clean White Verified Snapshot Bar directly under hero mist */}
+      <div className="mx-auto max-w-[1180px] px-5 pb-12 sm:px-8">
+        <div className="grid grid-cols-1 gap-4 border-y border-[#EAEAE7] py-6 sm:grid-cols-3 sm:gap-8">
+          {heroStats.map((stat) => (
+            <div key={stat.label} className="flex items-baseline justify-between sm:block">
+              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#777777]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#E63B19]" />
+                {stat.label}
               </div>
-
-              <TiltCard3D maxTilt={7} className="border border-[#232629] bg-[#08090A]/90 p-2.5">
-                {/* Registration crosshairs at elevated Z depth */}
-                <span
-                  style={{ transform: 'translateZ(26px)' }}
-                  className="pointer-events-none absolute -top-px -left-px z-20 h-3 w-3 border-t-2 border-l-2 border-[#A9CDB8]"
-                />
-                <span
-                  style={{ transform: 'translateZ(26px)' }}
-                  className="pointer-events-none absolute -top-px -right-px z-20 h-3 w-3 border-t-2 border-r-2 border-[#A9CDB8]"
-                />
-                <span
-                  style={{ transform: 'translateZ(26px)' }}
-                  className="pointer-events-none absolute -bottom-px -left-px z-20 h-3 w-3 border-b-2 border-l-2 border-[#A9CDB8]"
-                />
-                <span
-                  style={{ transform: 'translateZ(26px)' }}
-                  className="pointer-events-none absolute -bottom-px -right-px z-20 h-3 w-3 border-b-2 border-r-2 border-[#A9CDB8]"
-                />
-
-                <div style={{ transform: 'translateZ(14px)' }} className="relative overflow-hidden">
-                  <img
-                    src={identity.avatar}
-                    alt="RiF0 portrait"
-                    loading="eager"
-                    className="aspect-square w-full object-cover grayscale contrast-110"
-                  />
-                  <div
-                    style={{ transform: 'translateZ(28px)' }}
-                    className="absolute right-2.5 bottom-2.5 border border-[#3E8E7E]/70 bg-[#08090A]/90 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#A9CDB8]"
-                  >
-                    VERIFIED · 22.1M 90D
-                  </div>
-                </div>
-              </TiltCard3D>
-            </div>
-
-            <div className="mt-6 space-y-2 border-t border-[#232629] pt-4 font-mono text-[11px]">
-              <div className="text-[#A9CDB8]">{identity.bioLine}</div>
-              <div className="flex items-center justify-between text-[#8B9491]">
-                <span>{identity.joined}</span>
-                <a
-                  href={identity.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-[#C6CECB] underline decoration-[#2D3135] underline-offset-4 hover:text-[#F2F4F3]"
-                >
-                  GitHub {identity.githubHandle}
-                </a>
+              <div className="mt-1.5 flex items-baseline gap-2.5">
+                <span className="tabular-nums font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-4xl">
+                  <CountUp value={stat.value} />
+                </span>
+                <span className="tabular-nums rounded-full bg-[#FFF1EE] px-2.5 py-0.5 font-mono text-xs font-medium text-[#E63B19]">
+                  {stat.delta}
+                </span>
               </div>
             </div>
-          </motion.div>
+          ))}
         </div>
       </div>
     </section>

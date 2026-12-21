@@ -10,7 +10,7 @@ interface TiltCard3DProps {
 export function TiltCard3D({
   children,
   className = '',
-  maxTilt = 5,
+  maxTilt = 4.5,
   glare = true,
 }: TiltCard3DProps) {
   const cardRef = useRef<HTMLDivElement | null>(null);
@@ -34,7 +34,7 @@ export function TiltCard3D({
     setTransform(
       `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(
         2
-      )}deg) translateZ(6px)`
+      )}deg) translateZ(5px)`
     );
     setSheen({ x: px * 100, y: py * 100, opacity: 1 });
   };
@@ -63,7 +63,7 @@ export function TiltCard3D({
           aria-hidden="true"
           style={{
             opacity: sheen.opacity,
-            background: `radial-gradient(360px circle at ${sheen.x}% ${sheen.y}%, rgba(169, 205, 184, 0.12), transparent 60%)`,
+            background: `radial-gradient(340px circle at ${sheen.x}% ${sheen.y}%, rgba(230, 59, 25, 0.08), transparent 60%)`,
           }}
           className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-200"
         />
