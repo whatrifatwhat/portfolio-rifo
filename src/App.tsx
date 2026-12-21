@@ -1,20 +1,22 @@
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { About } from './components/About';
-import { Projects } from './components/Projects';
-import { Experience } from './components/Experience';
+import { Reach } from './components/Reach';
+import { Audience } from './components/Audience';
+import { PostsAndWork } from './components/PostsAndWork';
+import { Rates } from './components/Rates';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#0a1f1c] text-[#E4EEEA]">
+    <div className="min-h-screen bg-[#08090A] text-[#F2F4F3]">
       <Navbar />
       <main>
         <Hero />
-        <About />
-        <Projects />
-        <Experience />
+        <Reach />
+        <Audience />
+        <PostsAndWork />
+        <Rates />
         <Contact />
       </main>
       <Footer />

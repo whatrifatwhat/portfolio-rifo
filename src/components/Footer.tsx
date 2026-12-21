@@ -1,46 +1,50 @@
 import { ArrowUp } from 'lucide-react';
-import { portfolioData } from '../data/portfolio';
+import { mediaKitData } from '../data/portfolio';
 
 export function Footer() {
-  const { personal } = portfolioData;
-  const year = new Date().getFullYear();
+  const { identity } = mediaKitData;
 
   return (
-    <footer className="border-t border-[#A9CDB8]/10 py-10">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 sm:flex-row">
-        <p className="text-xs text-[#A9CDB8]/65">
-          © {year} {personal.name} ({personal.handle}). Built with React, TypeScript &amp; Tailwind CSS.
-        </p>
+    <footer className="bg-[#08090A]">
+      <div className="mx-auto flex max-w-[1160px] flex-col items-start justify-between gap-4 border-x border-[#232629] px-6 py-7 sm:flex-row sm:items-center sm:px-10">
+        <div className="space-y-1 font-mono text-[11px] text-[#8B9491]">
+          <div>
+            © 2026 {identity.name} · {identity.handle}
+          </div>
+          <div className="text-[#66706D]">
+            Source: X Account Analytics (Sep 23 – Dec 21, 2026) · Public profile snapshot Dec 21, 2026
+          </div>
+        </div>
 
-        <div className="flex items-center gap-6 text-xs text-[#A9CDB8]/80">
+        <div className="flex items-center gap-5 font-mono text-xs text-[#8B9491]">
           <a
-            href={personal.socials.github}
+            href={identity.xUrl}
             target="_blank"
             rel="noreferrer"
-            className="transition-colors hover:text-[#E4EEEA]"
+            className="transition-colors hover:text-[#F2F4F3]"
           >
-            GitHub ({personal.githubHandle})
+            X ({identity.handle})
           </a>
           <a
-            href={personal.socials.twitter}
+            href={identity.telegramUrl}
             target="_blank"
             rel="noreferrer"
-            className="transition-colors hover:text-[#E4EEEA]"
+            className="transition-colors hover:text-[#F2F4F3]"
           >
-            X ({personal.handle})
+            TG ({identity.telegramHandle})
           </a>
           <a
-            href={personal.socials.telegram}
+            href={identity.githubUrl}
             target="_blank"
             rel="noreferrer"
-            className="transition-colors hover:text-[#E4EEEA]"
+            className="transition-colors hover:text-[#F2F4F3]"
           >
-            Telegram ({personal.telegramHandle})
+            GitHub
           </a>
           <a
-            href="#"
+            href="#top"
             aria-label="Back to top"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#A9CDB8]/20 text-[#A9CDB8] transition-colors hover:border-[#3E8E7E] hover:text-[#E4EEEA]"
+            className="inline-flex h-7 w-7 items-center justify-center border border-[#232629] bg-[#0F1112] text-[#C6CECB] transition-colors hover:border-[#3E8E7E] hover:text-[#F2F4F3]"
           >
             <ArrowUp className="h-3.5 w-3.5" />
           </a>
